@@ -2,7 +2,7 @@
 
 State as of 2026-11-13. Read this first, then docs/MATCHING.md (how to change the source
 without breaking the match), docs/MAP.md (what is in AK.EXE) and docs/FINDINGS.md (what the
-code revealed), docs/game/ (how the game works) and docs/FORMATS.md (PLAYER.U0, AK.DAT).
+code revealed), docs/mechanics/ (how the game works) and docs/FORMATS.md (PLAYER.U0, AK.DAT).
 docs/PLAN.md is the original plan, phases 0-8.
 
 ## Where it stands
@@ -26,7 +26,7 @@ information and the 316 line numbers. The compiler is gcc 2.7.2.1 for DJGPP at `
 | 4 the game in C++ | done: akmenu, akaux, akchar, ak (with `-g`), akworld all match, symbols included |
 | 7 the shipped file | done: `tools/postlink.py` with a Python port of WDOSX's packer |
 | 5 readable pass | done: `src/akdefs.h` names every map value, monster, item, stat, colour, key, result and menu entry; akworld.cc's locals renamed; every function commented with its address |
-| 6 mechanics, findings checked in play | written: docs/game/ (the rules), docs/FORMATS.md, docs/FINDINGS.md (17 bugs, with status); `tools/akmap.py` reproduces the generators. **Open: checking in play** (nothing is marked "played" yet) and the Apple II comparison |
+| 6 mechanics, findings checked in play | written: docs/mechanics/ (the rules), docs/FORMATS.md, docs/FINDINGS.md (17 bugs, with status); `tools/akmap.py` reproduces the generators. **Open: checking in play** (nothing is marked "played" yet) and the Apple II comparison |
 | 8 port | optional, not started |
 
 SETUP.EXE (Allegro's stock sound setup, same wrapper) is **not a target**: Karl decided it
@@ -97,7 +97,7 @@ function, every symbol, and for ak.cc every debug symbol and line number.
 | `tools/akmap.py` | the game's generators in Python: `stats LUCKY`, `world LUCKY`, `dungeon LUCKY LEVEL [X Y]`; DJGPP's `random()` checked against the real libc |
 | `tools/standin.py` | phase 3's generator of assembly stand-ins; `build.py` still falls back to `src/standin/NAME.s` when a `src/NAME.cc` is missing |
 | `tools/exediff.py`, `fat12.py` | copied from u1, unused |
-| `docs/` | PLAN, MAP, MATCHING, FINDINGS, FORMATS, this file; `docs/game/` the rules of the game |
+| `docs/` | PLAN, MAP, MATCHING, FINDINGS, FORMATS, this file; `docs/mechanics/` the rules of the game |
 
 Git: branch `master`, pushed to github.com/KarlClinckspoor/u0-decompiled (each push so far was
 on Karl's word). Ignored: `gamedata/`, `build/`, the archives in `tools/`, `tools/u1/`.
@@ -142,10 +142,10 @@ docs/MATCHING.md has the details and evidence.
 
 1. **Phase 6, check the findings in play** (GOG's DOSBox with AK.EXE; send real key presses).
    Mark each item of docs/FINDINGS.md "played", or correct it, and drop the "not yet checked"
-   notes in docs/game/ as pages are confirmed. Good first checks, cheapest first:
+   notes in docs/mechanics/ as pages are confirmed. Good first checks, cheapest first:
    - FINDINGS 4, the credits run to their end (Acknowledgements, no key): garbage or a crash?
    - a lucky number's stat offers and world map against `tools/akmap.py stats/world LUCKY`
-     (1234 is worked through in docs/game/world.md), then level 1 and 2 of a dungeon;
+     (1234 is worked through in docs/mechanics/world.md), then level 1 and 2 of a dungeon;
    - FINDINGS 1 (a mage buys a bow), 2 (a bow shot facing "East" always misses), 3 (shooting
      through a wall), 16 (falling into a wall);
    - chests and monsters coming back after a ladder trip; the stat gain on castle visits after
@@ -159,7 +159,7 @@ docs/MATCHING.md has the details and evidence.
    `coff/stubcf.asm`; needs TASM) instead of copying them. They carry the 1996-2002 copyright,
    and the archived sources are the 2005 final, so they may differ.
 4. Optional, phase 8: a port against a modern Allegro or SDL shim. `src/akdefs.h` and
-   docs/game/ are the starting points; delay loops (`rest`) and Allegro 2.2's `readkey` codes
+   docs/mechanics/ are the starting points; delay loops (`rest`) and Allegro 2.2's `readkey` codes
    (Alt+arrows 155/157/160) are the parts to look at first.
 
 ## Facts worth knowing

@@ -9,7 +9,7 @@ Phase 3 done too: all 257 library objects are identical, and with assembly stand
 game the link reproduces the original's headers, `.text` and `.data`. Phase 4 done too: all five
 game files are C++ and AK.COF rebuilds identical, symbol table and line numbers included. Phase
 7 done: a Python port of WDOSX's own packer re-wraps it, and AK.EXE rebuilds identical (sha1
-756637c8...). Phase 5 done and phase 6 written up (docs/game/, FORMATS.md, FINDINGS.md); checking
+756637c8...). Phase 5 done and phase 6 written up (docs/mechanics/, FORMATS.md, FINDINGS.md); checking
 the findings in play is next. docs/HANDOFF.md has the results.** This plan is based on the sister projects
 `../u1-decompiled`, `../u2-decompiled` and `../u3-decompiled` (their README, docs/HANDOFF.md,
 FINDINGS.md, MATCHING.md and U3's PLAN.md), on `../u6md-decompiled/U6-LESSONS_DECOMPILATION.md`,
@@ -165,7 +165,7 @@ magic numbers turned into named constants and enums, struct members, and comment
 function, all checked by the rebuild or a token-stream check (lesson 13). Use the manual for
 names, and the Applesoft original for the meaning of variables (Corey Roth ported it closely).
 
-**Phase 6: mechanics and findings.** Write docs/game/ (as U1 did): character creation and the
+**Phase 6: mechanics and findings.** Write docs/mechanics/ (as U1 did): character creation and the
 difficulty levels 1-10, shops and prices, the overworld, the dungeon generator and its 3D view,
 monsters and combat, the magic amulet, Lord British's quests, food, save files, the end game, and
 the QUOTES/ENDGAME flags. Write docs/FINDINGS.md: bugs and oddities, each marked "checked in play"

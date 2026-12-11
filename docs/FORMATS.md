@@ -27,7 +27,7 @@ in a saved file.
 | 116 | 4 | `visit` | 1 once Lord British gave a quest |
 | 120 | 4 | `lk` | hit points earned by kills in the current dungeon trip |
 
-The world map is not saved: "Journey Onward" makes it again from `ln` (docs/game/world.md),
+The world map is not saved: "Journey Onward" makes it again from `ln` (docs/mechanics/world.md),
 and the dungeon turn counter `charsave::count` is not part of the record.
 
 ## AK.DAT: texts and fonts
@@ -68,4 +68,4 @@ only the MIDI music. GOG's file sets `midi_card = 2` and an SB-compatible port 2
 
 Empty files, created in the current directory when the balrog quest is reported at level of
 play 10 (and again by View Ending). The menu only checks that they open; each adds its entry
-(docs/game/lordbritish.md).
+(docs/mechanics/lordbritish.md).

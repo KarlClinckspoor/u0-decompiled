@@ -20,7 +20,7 @@ byte-identical too but not Akalabeth's code, one tile per object, left out of th
 | SETUP.EXE | Allegro 2.2's stock sound setup, same wrapper (stripped) | not a target |
 
 The source has readable names and named constants (`src/akdefs.h`, phase 5). How the game works
-is written up in docs/game/ (phase 6), the bugs in docs/FINDINGS.md, the save file and AK.DAT in
+is written up in docs/mechanics/ (phase 6), the bugs in docs/FINDINGS.md, the save file and AK.DAT in
 docs/FORMATS.md. `python tools/akmap.py world LUCKY` prints the world map a lucky number makes
 (also `stats` and `dungeon`).
 
