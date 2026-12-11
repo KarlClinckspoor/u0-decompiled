@@ -4,7 +4,7 @@ How the program AK.EXE works as a piece of software. It covers the build layers,
 memory, the two views, input, sound, files and the random numbers. The source is the C++ in
 `src/`, which rebuilds AK.EXE byte for byte ([../README.md](../README.md),
 [HANDOFF.md](HANDOFF.md)). The rules of the game (formulas, odds, quests) are in
-[game/](game/README.md) and are linked, not repeated. The bugs are in [FINDINGS.md](FINDINGS.md),
+[mechanics/](mechanics/README.md) and are linked, not repeated. The bugs are in [FINDINGS.md](FINDINGS.md),
 the save file and AK.DAT in [FORMATS.md](FORMATS.md), and the contents of the executable, object
 by object, in [MAP.md](MAP.md).
 
@@ -17,8 +17,8 @@ Conventions:
   `tools/alleg22.zip`, and `build/tc/DJLSR` from `djlsr201.zip`. The linked library objects
   were rebuilt and compared as identical (`tools/libmatch.py`, MATCHING.md), so those sources
   are the code that runs.
-- Nothing here was checked in the running game. That is also the status of docs/game/
-  ([game/README.md](game/README.md)).
+- Nothing here was checked in the running game. That is also the status of docs/mechanics/
+  ([mechanics/README.md](mechanics/README.md)).
 
 ---
 
@@ -156,7 +156,7 @@ joystick checks. SETUP.EXE, Allegro's stock setup program, writes SOUND.CFG
 **Making the world.** After the menu, `main` calls `akworld::createworld(0, ...)` for a new
 character (after `charcreate` and a first visit to the shop) or `createworld(1, ...)` after
 Journey Onward. The world is never stored, only regenerated from the lucky number (section 5,
-[game/world.md](game/world.md)).
+[mechanics/world.md](mechanics/world.md)).
 
 **Shutdown.** Ctrl-Q or Ctrl-E ends `rungame`/`rundungeon` with `GAME_OVER`. `main` then calls
 `text_mode(0)` and falls off its end. Allegro's `text_mode(int)` only sets the background colour
@@ -229,7 +229,7 @@ checkstatus()                    food, death, status lines -> maybe return GAME_
 ```
 
 `rungame` is the same without monsters: the arrows move and redraw (`drawworld`), the letter
-keys act, and then comes `checkstatus`. [game/README.md](game/README.md) "Turns" covers the rules
+keys act, and then comes `checkstatus`. [mechanics/README.md](mechanics/README.md) "Turns" covers the rules
 side of this (food per turn, what counts as a turn).
 
 ### What drives time
@@ -325,7 +325,7 @@ Encodings worth knowing:
   monster's by `DG_WALL`, `DG_TRAP` or `> 9` (`movemonsters`). The **player is not** in the map.
 - **One instance per monster type.** `mz`/`ml` are indexed by monster type 1..10, and index 0 is
   unused. A level holds at most one skeleton, one thief and so on
-  ([game/dungeon.md](game/dungeon.md)).
+  ([mechanics/dungeon.md](mechanics/dungeon.md)).
 - **Arrays sized N+1, index 0 unused**: `mz[11]`, the `monster[]` name tables (`""` at 0), the
   tables per distance (0 = the player's own square). This matches Applesoft's `DIM A(10)`, which
   gives indexes 0..10 **(outside knowledge; section 16)**.
@@ -358,7 +358,7 @@ Two maps. Neither is ever saved: both are generated from the lucky number on dem
   The border is mountains, which block, so the player can never step off the array.
 - The position is `sav.tx`, `sav.ty`. The view (`drawworld`) shows only the 3x3 squares around
   the player. There is no scrolling, no overview and no streaming: the whole map is a 1.7 KB
-  array made once per game start by `createworld` ([game/world.md](game/world.md)).
+  array made once per game start by `createworld` ([mechanics/world.md](mechanics/world.md)).
 
 ### The dungeon
 
@@ -372,7 +372,7 @@ Two maps. Neither is ever saved: both are generated from the lucky number on dem
 ```
 
 - `dng[11][11]`, `[x][y]`: a lattice of 5x5 one-square rooms joined by rolled gaps
-  (`createdungeon`; odds in [game/dungeon.md](game/dungeon.md)).
+  (`createdungeon`; odds in [mechanics/dungeon.md](mechanics/dungeon.md)).
 - **One level in memory at a time.** `main` calls `createdungeon` and `createmonsters` every
   time the dungeon loop starts. Nothing about a level persists: chests refill and killed monsters
   return.
@@ -539,7 +539,7 @@ game: ky1 = key >> 8 (scan code)    ky2 = key & 0xff (ASCII / control code)
   `KEY_RIGHT` 77, `KEY_DOWN` 80, Allegro's plain scan codes), then `switch (ky2)` for commands
   (letters in both cases; control codes `CTRL_E` 5, `CTRL_Q` 17, `CTRL_R` 18, `CTRL_S` 19 from
   Allegro's `key_control_table`). Both run on every key (`rungame`, `rundungeon`). The command
-  tables are in [game/README.md](game/README.md) "Controls".
+  tables are in [mechanics/README.md](mechanics/README.md) "Controls".
 - The menu reads only the scan code (`akmenu::runmenu`: `readkey() >> 8`, Up/Down/`KEY_ENTER`).
   The modal prompts read only the ASCII byte (`readkey() & 0xff` in `shop`, `attack`, `lb`,
   `hello`).
@@ -564,7 +564,7 @@ Strafing and retreating are therefore **unreachable in this build**: Alt+arrow a
 arrow **(read from the game and Allegro sources; not checked in play)**. The constants look like
 a leftover of Revision 1, the Turbo C++ build, where `bioskey()` returns exactly these codes
 **(inferred)**. The instructions (AK.DAT `AKINS`) don't mention the moves. This contradicts the
-Alt+arrow rows in [game/README.md](game/README.md) "Controls" and the note in HANDOFF.md
+Alt+arrow rows in [mechanics/README.md](mechanics/README.md) "Controls" and the note in HANDOFF.md
 "Open work" 4.
 
 ### Line input: DOS, not Allegro
@@ -662,7 +662,7 @@ WHATS.NEW: "Added PC speaker beeps similar to the Apple IIe version."
   writes NULs into the loaded copy. That is harmless only because each view loads a fresh copy
   **(inferred)**.
 - **The flag files** are the only use of C++ file streams. Their existence is the whole content
-  ([game/lordbritish.md](game/lordbritish.md)).
+  ([mechanics/lordbritish.md](mechanics/lordbritish.md)).
 - Compression appears twice, both outside the game's code: LZSS in AK.DAT (Allegro) and
   WDOSX-Pack around the executable (`tools/wpack.py`).
 
@@ -673,7 +673,7 @@ WHATS.NEW: "Added PC speaker beeps similar to the Apple IIe version."
 Not applicable: there is no script language, bytecode or conversation system. The nearest thing
 is AK.DAT's text with its three markers (section 9). Lord British's "conversation" is a
 hard-coded branch on `sav.visit` and `sav.task` in `charsave::lb`
-([game/lordbritish.md](game/lordbritish.md)).
+([mechanics/lordbritish.md](mechanics/lordbritish.md)).
 
 ---
 
@@ -694,7 +694,7 @@ for m = 1..10 (fixed order: skeleton first, balrog last), if mz[m][0] (alive):
   else x: if the cell one step along x is free: move along x
 ```
 
-[game/combat.md](game/combat.md) "The monsters' turn" has the hit and theft formulas. Engine
+[mechanics/combat.md](mechanics/combat.md) "The monsters' turn" has the hit and theft formulas. Engine
 points:
 - **Greedy, one axis per turn.** Both candidate cells are read before moving. The y-branch zeroes
   `stepx`, so a monster that moved along y makes a null move in the x-branch (it is removed and
@@ -719,16 +719,16 @@ number is a literal in the function that uses it.
 
 | rule | code | mechanics doc |
 |---|---|---|
-| stats roll, class, level of play | `charsave::charcreate` | [game/character.md](game/character.md) |
-| shop, prices, the mage restriction (broken) | `charsave::shop` | [game/character.md](game/character.md), FINDINGS 1 |
-| food, starvation, death, status lines | `charsave::checkstatus`, `death` | [game/README.md](game/README.md) "Food and death" |
-| world generation, movement, places | `akworld::createworld`, `rungame` | [game/world.md](game/world.md) |
-| level generation, traps, chests, ladders, holes | `akworld::createdungeon`, `rundungeon` | [game/dungeon.md](game/dungeon.md) |
-| monster placement and hit points | `akworld::createmonsters` | [game/dungeon.md](game/dungeon.md), [game/combat.md](game/combat.md) |
-| player's attack, weapons, ranged scan, amulet spells | `akworld::attack` | [game/combat.md](game/combat.md), FINDINGS 2, 3 |
-| monsters' attacks, thefts, fleeing | `akworld::movemonsters` | [game/combat.md](game/combat.md) |
-| kill rewards: gold, `lk` hit-point account paid on exit | `attack`; `rundungeon` (exit) | [game/combat.md](game/combat.md) |
-| quests, stat gains, the ending, flag files | `charsave::lb`, `main` (View Ending) | [game/lordbritish.md](game/lordbritish.md) |
+| stats roll, class, level of play | `charsave::charcreate` | [mechanics/character.md](mechanics/character.md) |
+| shop, prices, the mage restriction (broken) | `charsave::shop` | [mechanics/character.md](mechanics/character.md), FINDINGS 1 |
+| food, starvation, death, status lines | `charsave::checkstatus`, `death` | [mechanics/README.md](mechanics/README.md) "Food and death" |
+| world generation, movement, places | `akworld::createworld`, `rungame` | [mechanics/world.md](mechanics/world.md) |
+| level generation, traps, chests, ladders, holes | `akworld::createdungeon`, `rundungeon` | [mechanics/dungeon.md](mechanics/dungeon.md) |
+| monster placement and hit points | `akworld::createmonsters` | [mechanics/dungeon.md](mechanics/dungeon.md), [mechanics/combat.md](mechanics/combat.md) |
+| player's attack, weapons, ranged scan, amulet spells | `akworld::attack` | [mechanics/combat.md](mechanics/combat.md), FINDINGS 2, 3 |
+| monsters' attacks, thefts, fleeing | `akworld::movemonsters` | [mechanics/combat.md](mechanics/combat.md) |
+| kill rewards: gold, `lk` hit-point account paid on exit | `attack`; `rundungeon` (exit) | [mechanics/combat.md](mechanics/combat.md) |
+| quests, stat gains, the ending, flag files | `charsave::lb`, `main` (View Ending) | [mechanics/lordbritish.md](mechanics/lordbritish.md) |
 
 Implementation habits that shape the rules:
 - **`goto` flow.** `attack` jumps between `again:`, `ranged:` and `hit:`, and the bow and the
@@ -772,7 +772,7 @@ Implementation habits that shape the rules:
 
 ## 14. Random number generator
 
-The full account is in [game/random.md](game/random.md). Engine summary:
+The full account is in [mechanics/random.md](mechanics/random.md). Engine summary:
 
 | generator | implementation (DJGPP 2.01 libc) | seeded | decides |
 |---|---|---|---|
@@ -857,7 +857,7 @@ and repo docs show, with outside knowledge marked.
   version".
 - **The split RNG.** The port draws its world from `random()` and its combat from an unseeded
   `rand()`. Applesoft has a single `RND`, so the original draws everything from one stream
-  ([game/random.md](game/random.md) "Where the Apple original differs").
+  ([mechanics/random.md](mechanics/random.md) "Where the Apple original differs").
 - **Save and load** to a raw struct file, and the PC conveniences (Q, Ctrl-R, Ctrl-Q, Ctrl-E)
   listed as undocumented in README.NOW.
 - **Revision 1 → 2 changes** (WHATS.NEW): DJGPP and Allegro in place of Turbo C++ 3.0, "Corrected
@@ -875,7 +875,7 @@ port's cannot be decided without the listing (FINDINGS "Still to compare").
 
 1. **Alt-arrow strafing (section 7).** By the Allegro 2.2 source the codes 155/157/160 cannot
    reach `ky1`, so strafing and retreating would be dead code and Alt+arrow a plain arrow. Check
-   in play (DOSBox, grey and keypad arrows). If confirmed, game/README.md "Controls" and
+   in play (DOSBox, grey and keypad arrows). If confirmed, mechanics/README.md "Controls" and
    HANDOFF.md need a correction.
 2. **Monster ghosting (section 6).** Turns whose key does not redraw the view (attack without a
    kill, `Q`, unknown keys) reach the monster overlay without a clear. Does a monster that moved

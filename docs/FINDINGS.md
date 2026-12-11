@@ -1,7 +1,7 @@
 # What the code revealed
 
 Bugs, oddities and surprises found while writing the game in C++ (phase 4) and documenting it
-(phases 5 and 6). The rules of the game are in docs/game/; this file keeps what is wrong or
+(phases 5 and 6). The rules of the game are in docs/mechanics/; this file keeps what is wrong or
 unexpected. Functions are those of `src/`, constants those of `src/akdefs.h`.
 
 Each item has a status:
@@ -36,11 +36,11 @@ Each item has a status:
 
 - **`rand()` is never seeded.** Only `srandom()` is called (three times); no code calls `srand()`
   (checked over the whole of AK.COF). All combat, traps and chests follow the same sequence
-  from every launch, and its first value is 0. (docs/game/random.md) — read
+  from every launch, and its first value is 0. (docs/mechanics/random.md) — read
 - **Levels are made anew on every entry**, so chests refill and killed monsters return, at full
-  strength, whenever the player changes level. (docs/game/dungeon.md) — read
+  strength, whenever the player changes level. (docs/mechanics/dungeon.md) — read
 - **Endless stat gains after the last quest.** After the balrog the quest stays done, and every
-  visit to the castle adds 1 to all six stats again. (docs/game/lordbritish.md) — read
+  visit to the castle adds 1 to all six stats again. (docs/mechanics/lordbritish.md) — read
 - **The shield hits like bare hands**: its damage is `rand() % 1`, always 0, plus strength / 5.
   Every weapon's damage is one less than the shop's table says (0-9 for "1-10"). — read
 - **The "bad" amulet spell is often good**: one outcome in three (Lizard Man) multiplies hit

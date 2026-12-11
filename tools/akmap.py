@@ -15,7 +15,7 @@ Everything AK.EXE generates from the lucky number goes through DJGPP 2.01's rand
 rand() (combat, traps, gold, the amulet) is a separate generator that the game never seeds; it
 is not needed here. The floating-point steps (pow, sqrt, floor) are done with Python doubles;
 none of the values involved lies close enough to an integer for the x87's extended precision
-to matter (docs/game/random.md).
+to matter (docs/mechanics/random.md).
 
 Rows are y (north at the top: the up arrow decrements y on the world map), columns are x.
 """
