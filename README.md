@@ -24,7 +24,8 @@ is written up in docs/mechanics/ (phase 6), the bugs in docs/FINDINGS.md, the sa
 docs/FORMATS.md. `python tools/akmap.py world LUCKY` prints the world map a lucky number makes
 (also `stats` and `dungeon`).
 
-The plan is docs/PLAN.md; the current state and next steps are in docs/HANDOFF.md.
+The plan is docs/PLAN.md; the current state and next steps are in docs/HANDOFF.md. What the work
+taught is in docs/LESSONS-DECOMPILATION.md.
 
 ## Tools
 
