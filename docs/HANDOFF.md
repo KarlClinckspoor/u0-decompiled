@@ -3,7 +3,8 @@
 State as of 2026-11-13. Read this first, then docs/MATCHING.md (how to change the source
 without breaking the match), docs/MAP.md (what is in AK.EXE) and docs/FINDINGS.md (what the
 code revealed), docs/mechanics/ (how the game works) and docs/FORMATS.md (PLAYER.U0, AK.DAT).
-docs/PLAN.md is the original plan, phases 0-8.
+docs/PLAN.md is the original plan, phases 0-8. docs/LESSONS-DECOMPILATION.md collects what the
+work taught.
 
 ## Where it stands
 
@@ -97,7 +98,7 @@ function, every symbol, and for ak.cc every debug symbol and line number.
 | `tools/akmap.py` | the game's generators in Python: `stats LUCKY`, `world LUCKY`, `dungeon LUCKY LEVEL [X Y]`; DJGPP's `random()` checked against the real libc |
 | `tools/standin.py` | phase 3's generator of assembly stand-ins; `build.py` still falls back to `src/standin/NAME.s` when a `src/NAME.cc` is missing |
 | `tools/exediff.py`, `fat12.py` | copied from u1, unused |
-| `docs/` | PLAN, MAP, MATCHING, FINDINGS, FORMATS, this file; `docs/mechanics/` the rules of the game |
+| `docs/` | PLAN, MAP, MATCHING, LESSONS-DECOMPILATION, FINDINGS, FORMATS, this file; `docs/mechanics/` the rules of the game |
 
 Git: branch `master`, pushed to github.com/KarlClinckspoor/u0-decompiled (each push so far was
 on Karl's word). Ignored: `gamedata/`, `build/`, the archives in `tools/`, `tools/u1/`.
