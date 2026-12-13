@@ -1,0 +1,20 @@
+# Settings for tools/repocheck.py (Exhume's repocheck with additions). Exhume's own
+# tools/repocheck.py reads ban and allow from here too.
+[repocheck]
+# Akalabeth's game data (AK.DAT), besides the executables, objects and libraries repocheck
+# always bans, and the DJGPP build's objects and libraries (COF, O, A). Saved games and
+# dialogue exports are allowed: the owner decided they are fine to publish (2026-12-11).
+ban = ["DAT", "COF", "O", "A"]
+# Game files without an extension, and anything exported from the game's data (regular
+# expressions on the path, case-insensitive).
+forbid = []
+# Paths exempt from the binary checks.
+allow = []
+# Third-party code under its own licence and rules: not checked at all.
+skip = []
+# Copyright notices of software the repository must never hold (regular expressions, written so
+# that they do not match themselves): Borland's and Microsoft's tools.
+notices = ['Borland[ ]International', 'Microsoft[ ]Corporation', 'Microsoft[ ][(]R[)]']
+
+# Files that must never be committed under any name, by SHA-256 (none recorded yet).
+[repocheck.hashes]
